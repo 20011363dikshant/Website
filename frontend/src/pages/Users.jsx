@@ -19,76 +19,116 @@ const users = [
 
 const Users = () => {
   return (
-    <div className="space-y-8">
-      <div className="flex justify-between items-center">
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">User Management</h1>
-          <p className="text-slate-500 mt-1">Manage roles and permissions for your counselling team.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">User Management</h1>
+          <p className="text-sm sm:text-base text-slate-500 mt-1">Manage roles and permissions for your team.</p>
         </div>
-        <button className="bg-primary-600 hover:bg-primary-500 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-primary-600/20 transition-all">
-          <UserPlus size={20} />
+        <button className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 transition-all text-sm sm:text-base">
+          <UserPlus size={18} />
           Invite User
         </button>
       </div>
 
-      <div className="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
-        <table className="w-full text-left">
-          <thead>
-            <tr className="bg-slate-50/50 text-slate-500 text-sm font-semibold uppercase tracking-wider">
-              <th className="px-8 py-4">Name & Email</th>
-              <th className="px-8 py-4">Role</th>
-              <th className="px-8 py-4">Status</th>
-              <th className="px-8 py-4">Join Date</th>
-              <th className="px-8 py-4 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-50">
-            {users.map((user) => (
-              <tr key={user.id} className="hover:bg-slate-50/50 transition-colors group">
-                <td className="px-8 py-6">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-lg">
-                      {user.name[0]}
-                    </div>
-                    <div>
-                      <p className="font-bold text-slate-900">{user.name}</p>
-                      <p className="text-sm text-slate-500 flex items-center gap-1">
-                        <Mail size={14} />
-                        {user.email}
-                      </p>
-                    </div>
-                  </div>
-                </td>
-                <td className="px-8 py-6">
-                  <div className="flex items-center gap-2">
-                    <Shield size={16} className={user.role === 'Admin' ? 'text-purple-500' : 'text-blue-500'} />
-                    <span className="font-medium text-slate-700">{user.role}</span>
-                  </div>
-                </td>
-                <td className="px-8 py-6">
-                  <div className="flex items-center gap-2">
-                    {user.status === 'Active' ? (
-                      <CheckCircle2 size={16} className="text-emerald-500" />
-                    ) : (
-                      <XCircle size={16} className="text-rose-500" />
-                    )}
-                    <span className={`text-sm font-bold ${user.status === 'Active' ? 'text-emerald-600' : 'text-rose-600'}`}>
-                      {user.status}
-                    </span>
-                  </div>
-                </td>
-                <td className="px-8 py-6 text-sm text-slate-500">
-                  {user.joins}
-                </td>
-                <td className="px-8 py-6 text-right">
-                  <button className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all">
-                    <MoreVertical size={20} />
-                  </button>
-                </td>
+      <div className="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full text-left">
+            <thead>
+              <tr className="bg-slate-50/50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+                <th className="px-6 py-4">Name & Email</th>
+                <th className="px-6 py-4">Role</th>
+                <th className="px-6 py-4">Status</th>
+                <th className="px-6 py-4">Join Date</th>
+                <th className="px-6 py-4 text-right">Action</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-slate-50">
+              {users.map((user) => (
+                <tr key={user.id} className="hover:bg-slate-50/50 transition-colors group text-sm">
+                  <td className="px-6 py-5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                        {user.name[0]}
+                      </div>
+                      <div>
+                        <p className="font-bold text-slate-900">{user.name}</p>
+                        <p className="text-xs text-slate-500 flex items-center gap-1">
+                          <Mail size={12} />
+                          {user.email}
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-6 py-5">
+                    <div className="flex items-center gap-2">
+                      <Shield size={14} className={user.role === 'Admin' ? 'text-purple-500' : 'text-blue-500'} />
+                      <span className="font-medium text-slate-700">{user.role}</span>
+                    </div>
+                  </td>
+                  <td className="px-6 py-5">
+                    <div className="flex items-center gap-2">
+                      {user.status === 'Active' ? (
+                        <CheckCircle2 size={14} className="text-emerald-500" />
+                      ) : (
+                        <XCircle size={14} className="text-rose-500" />
+                      )}
+                      <span className={`text-xs font-bold ${user.status === 'Active' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                        {user.status}
+                      </span>
+                    </div>
+                  </td>
+                  <td className="px-6 py-5 text-slate-500">
+                    {user.joins}
+                  </td>
+                  <td className="px-6 py-5 text-right">
+                    <button className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-all">
+                      <MoreVertical size={18} />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Mobile Card Layout */}
+        <div className="md:hidden divide-y divide-slate-50">
+          {users.map((user) => (
+            <div key={user.id} className="p-4 space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                    {user.name[0]}
+                  </div>
+                  <div>
+                    <p className="font-bold text-slate-900 text-sm">{user.name}</p>
+                    <p className="text-[11px] text-slate-500 flex items-center gap-1">
+                      {user.email}
+                    </p>
+                  </div>
+                </div>
+                <button className="p-2 text-slate-400 hover:bg-slate-50 rounded-lg">
+                  <MoreVertical size={16} />
+                </button>
+              </div>
+              <div className="flex items-center justify-between pt-2">
+                <div className="flex gap-2">
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 ${user.status === 'Active' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+                    {user.status === 'Active' ? <CheckCircle2 size={10} /> : <XCircle size={10} />}
+                    {user.status}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold flex items-center gap-1">
+                    <Shield size={10} />
+                    {user.role}
+                  </span>
+                </div>
+                <span className="text-[10px] text-slate-400">{user.joins}</span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
