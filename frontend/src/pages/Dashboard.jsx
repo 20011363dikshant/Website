@@ -30,70 +30,70 @@ const data = [
 ];
 
 const StatCard = ({ title, value, icon, trend, color }) => (
-  <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 card-hover">
-    <div className="flex justify-between items-start mb-4">
-      <div className={`p-3 rounded-2xl ${color}`}>
-        {icon}
+  <div className="bg-white p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 card-hover">
+    <div className="flex justify-between items-start mb-3 sm:mb-4">
+      <div className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl ${color}`}>
+        {React.cloneElement(icon, { size: 20, className: icon.props.className + ' sm:w-6 sm:h-6' })}
       </div>
-      <div className={`flex items-center gap-1 text-sm font-medium ${trend > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-        {trend > 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
+      <div className={`flex items-center gap-1 text-xs sm:text-sm font-medium ${trend > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+        {trend > 0 ? <ArrowUpRight size={14} className="sm:w-4 sm:h-4" /> : <ArrowDownRight size={14} className="sm:w-4 sm:h-4" />}
         {Math.abs(trend)}%
       </div>
     </div>
-    <p className="text-slate-500 text-sm font-medium">{title}</p>
-    <h3 className="text-3xl font-bold text-slate-900 mt-1">{value}</h3>
+    <p className="text-slate-500 text-xs sm:text-sm font-medium">{title}</p>
+    <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">{value}</h3>
   </div>
 );
 
 const Dashboard = () => {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-slate-900">Executive Dashboard</h1>
-        <p className="text-slate-500 mt-1">Welcome back, here's what's happening with your leads today.</p>
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Executive Dashboard</h1>
+        <p className="text-sm sm:text-base text-slate-500 mt-1">Welcome back, here's what's happening with your leads today.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <StatCard 
           title="Total Leads" 
           value="1,284" 
-          icon={<Users className="text-blue-600" size={24} />} 
+          icon={<Users className="text-blue-600" />} 
           trend={12}
           color="bg-blue-50"
         />
         <StatCard 
           title="Total Calls" 
           value="452" 
-          icon={<PhoneCall className="text-purple-600" size={24} />} 
+          icon={<PhoneCall className="text-purple-600" />} 
           trend={-5}
           color="bg-purple-50"
         />
         <StatCard 
           title="Conversions" 
           value="84" 
-          icon={<CheckCircle2 className="text-emerald-600" size={24} />} 
+          icon={<CheckCircle2 className="text-emerald-600" />} 
           trend={18}
           color="bg-emerald-50"
         />
         <StatCard 
           title="Revenue" 
           value="$12.4k" 
-          icon={<TrendingUp className="text-amber-600" size={24} />} 
+          icon={<TrendingUp className="text-amber-600" />} 
           trend={8}
           color="bg-amber-50"
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-          <div className="flex justify-between items-center mb-8">
-            <h3 className="text-xl font-bold text-slate-900">Lead Flow Analysis</h3>
-            <select className="bg-slate-50 border-none text-sm font-medium rounded-lg px-3 py-2 outline-none">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-4">
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900">Lead Flow Analysis</h3>
+            <select className="w-full sm:w-auto bg-slate-50 border-none text-xs sm:text-sm font-medium rounded-lg px-3 py-2 outline-none">
               <option>Last 7 Days</option>
               <option>Last 30 Days</option>
             </select>
           </div>
-          <div className="h-[300px]">
+          <div className="h-[250px] sm:h-[300px] -ml-4">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={data}>
                 <defs>
@@ -103,10 +103,10 @@ const Dashboard = () => {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
-                <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} />
+                <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} />
                 <Tooltip 
-                  contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                  contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)', fontSize: '12px' }}
                 />
                 <Area type="monotone" dataKey="leads" stroke="#3b82f6" strokeWidth={3} fillOpacity={1} fill="url(#colorLeads)" />
               </AreaChart>
@@ -114,19 +114,19 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-          <div className="flex justify-between items-center mb-8">
-            <h3 className="text-xl font-bold text-slate-900">Counsellor Performance</h3>
-            <button className="text-primary-600 text-sm font-bold hover:underline">View All</button>
+        <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+          <div className="flex justify-between items-center mb-6 sm:mb-8">
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900">Performance</h3>
+            <button className="text-indigo-600 text-xs sm:text-sm font-bold hover:underline">View All</button>
           </div>
-          <div className="h-[300px]">
+          <div className="h-[250px] sm:h-[300px] -ml-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
-                <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} />
+                <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} />
                 <Tooltip 
-                  contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                  contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)', fontSize: '12px' }}
                   cursor={{fill: '#f8fafc'}}
                 />
                 <Bar dataKey="calls" fill="#8b5cf6" radius={[4, 4, 0, 0]} />

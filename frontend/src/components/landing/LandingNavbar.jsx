@@ -16,14 +16,14 @@ const LandingNavbar = ({ onApplyClick }) => {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'
+      isScrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-2 sm:py-3' : 'bg-transparent py-4 sm:py-5'
     }`}>
-      <div className="container mx-auto px-6 flex items-center justify-between">
+      <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
-          <div className="bg-indigo-600 p-2 rounded-lg">
-            <GraduationCap className="text-white w-6 h-6" />
+          <div className="bg-indigo-600 p-1.5 sm:p-2 rounded-lg">
+            <GraduationCap className="text-white w-5 h-5 sm:w-6 sm:h-6" />
           </div>
-          <span className="text-xl font-black text-slate-900 tracking-tight">EdCRM Portal</span>
+          <span className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">EdCRM Portal</span>
         </Link>
 
         {/* Desktop Menu */}

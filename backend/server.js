@@ -25,7 +25,7 @@ app.use(morgan('dev'));
 // Socket.io connection
 io.on('connection', (socket) => {
   console.log('A user connected:', socket.id);
-  
+
   socket.on('disconnect', () => {
     console.log('User disconnected');
   });
@@ -52,7 +52,7 @@ app.get('/', (req, res) => {
 
 // Routes will be added here
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
