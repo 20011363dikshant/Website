@@ -23,7 +23,7 @@ const LandingNavbar = ({ onApplyClick }) => {
           <div className="bg-indigo-600 p-1.5 sm:p-2 rounded-lg">
             <GraduationCap className="text-white w-5 h-5 sm:w-6 sm:h-6" />
           </div>
-          <span className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">EdCRM Portal</span>
+          <span className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">Learningtoday.in </span>
         </Link>
 
         {/* Desktop Menu */}

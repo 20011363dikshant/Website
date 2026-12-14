@@ -98,7 +98,7 @@ const ApplicationForm = ({ isOpen, onClose, isModal = true }) => {
                   value={formData.phone}
                   onChange={handleChange}
                   className="w-full px-4 py-3 sm:py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-sm sm:text-base"
-                  placeholder="+91 98765 43210"
+                  placeholder="+91 91678 68281"
                 />
               </div>
             </div>

@@ -12,7 +12,7 @@ const LandingFooter = () => {
               <div className="bg-indigo-600 p-1.5 sm:p-2 rounded-lg">
                 <GraduationCap className="text-white w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <span className="text-lg sm:text-xl font-black text-white tracking-tight">EdCRM Portal</span>
+              <span className="text-lg sm:text-xl font-black text-white tracking-tight">Learningtoday.in </span>
             </Link>
             <p className="text-xs sm:text-sm leading-relaxed text-slate-400 max-w-sm">
               Empowering students to achieve their dreams with expert guidance, premium resources, and a direct path to top universities worldwide.
@@ -60,22 +60,22 @@ const LandingFooter = () => {
             <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm">
               <li className="flex items-center justify-center sm:justify-start gap-3">
                 <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-500" />
-                <span>+91 98765 43210</span>
+                <span>+91 91678 68281</span>
               </li>
               <li className="flex items-center justify-center sm:justify-start gap-3">
                 <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-500" />
-                <span>support@EdCRM.edu</span>
+                <span>admission@learningtoday.in</span>
               </li>
               <li className="flex items-start justify-center sm:justify-start gap-3 text-xs sm:text-sm">
                 <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-500 flex-shrink-0 mt-0.5" />
-                <span className="max-w-[200px]">123, Education Hub, Tech Park, Bangalore, India - 560001</span>
+                <span className="max-w-[200px]">Gurgaon ,HR</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="pt-8 sm:pt-10 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] sm:text-xs text-slate-500">
-          <p>© 2026 EdCRM Portal. All rights reserved.</p>
+          <p>© 2026 Learningtoday.in . All rights reserved.</p>
           <div className="flex gap-6 sm:gap-8">
             <Link to="/login" className="hover:text-white">Admin Login</Link>
             <a href="#" className="hover:text-white">Sitemap</a>
